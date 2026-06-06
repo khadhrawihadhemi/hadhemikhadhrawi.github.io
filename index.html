@@ -1,0 +1,252 @@
+<!-- POUR ACTIVER LE FORMULAIRE DE CONTACT : 1.Creez un compte sur emailjs.com 2.Ajoutez un Email Service Gmail 3.Creez un Email Template avec {{from_name}},{{from_email}},{{message}} 4.Copiez votre Public Key 5.Remplacez dans le script ci-dessous -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadhemi Khadhrawi - Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{--accent:#ff6b4a;--bg:#0a0a12;--card-bg:#13131f;--card-border:rgba(255,255,255,0.07);--text-muted:rgba(255,255,255,0.45);--text:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:-1;opacity:.12}
+.blob-1{width:500px;height:500px;background:#dc2626;top:-150px;left:-150px}
+.blob-2{width:600px;height:600px;background:#7c3aed;bottom:-200px;right:-200px}
+.blob-3{width:400px;height:400px;background:#1e3a8a;top:50%;left:55%}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:background .3s,box-shadow .3s}
+.navbar.scrolled{background:rgba(10,10,18,.85);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo{width:40px;height:40px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff}
+.nav-name{font-weight:700;font-size:1.1rem}
+.nav-name span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:.9rem;font-weight:500;color:var(--text-muted);transition:color .2s;position:relative}
+.nav-link:hover,.nav-link.active{color:var(--text)}
+.nav-link.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px}
+.nav-hire{border:1.5px solid var(--accent);color:var(--accent);padding:8px 20px;border-radius:999px;font-weight:600;font-size:.85rem;transition:all .2s}
+.nav-hire:hover{background:var(--accent);color:#fff}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+section{padding:100px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;text-align:center}
+.section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;text-align:center;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:999px;font-weight:600;font-size:.9rem;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.88}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid rgba(255,255,255,.2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:28px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 24px rgba(255,107,74,.15)}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:999px;padding:4px 14px;font-size:.75rem;color:var(--text-muted);margin:4px 4px 0 0}
+#accueil{padding-top:140px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.hero-sub{font-size:1rem;color:var(--text-muted);margin-bottom:8px}
+.hero-title{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1.1;margin-bottom:12px;min-height:1.2em;border-right:3px solid transparent;transition:border-color .2s}
+.hero-title.typing{border-right-color:var(--accent)}
+.hero-role{font-size:1.3rem;font-weight:600;margin-bottom:20px;min-height:1.6em}
+.hero-role .accent{color:var(--accent)}
+.hero-desc{color:var(--text-muted);font-size:.95rem;margin-bottom:28px;max-width:520px;min-height:80px}
+.hero-buttons{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.hero-buttons.visible{opacity:1;transform:translateY(0)}
+.social-row{display:flex;gap:16px;opacity:0;transform:translateY(10px);transition:opacity .6s ease .2s,transform .6s ease .2s}
+.social-row.visible{opacity:1;transform:translateY(0)}
+.social-icon{width:42px;height:42px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all .2s}
+.social-icon:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:20px}
+.hero-image-box{width:100%;max-width:360px;aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,rgba(255,107,74,.25),rgba(255,107,74,.05));border:1px solid rgba(255,107,74,.3);box-shadow:0 0 60px rgba(255,107,74,.18);display:flex;align-items:center;justify-content:center;position:relative}
+.hero-image-box img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.available-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#4ade80;padding:6px 14px;border-radius:999px;font-size:.85rem}
+.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hero-subtitle{color:var(--text-muted);font-size:.9rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-icon{width:48px;height:48px;background:rgba(255,107,74,.1);border:1px solid rgba(255,107,74,.25);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--accent);margin-bottom:16px}
+.service-title{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.service-desc{font-size:.9rem;color:var(--text-muted);margin-bottom:14px}
+.competences-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.comp-card-title{font-size:1.05rem;font-weight:700;margin-bottom:12px}
+.langues{text-align:center}
+.langues-title{font-size:1rem;font-weight:600;margin-bottom:16px;color:var(--text-muted)}
+.timeline-item{display:flex;margin-bottom:24px}
+.timeline-date{width:160px;text-align:right;padding-right:24px;color:var(--text-muted);font-size:.8rem;flex-shrink:0;padding-top:16px;text-transform:uppercase;letter-spacing:.05em}
+.timeline-card{flex:1}
+.timeline-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.timeline-card .company{font-size:.85rem;color:var(--text-muted);margin-bottom:10px}
+.timeline-card ul{margin-bottom:12px}
+.timeline-card li{font-size:.9rem;color:rgba(255,255,255,.75);margin-bottom:6px;padding-left:16px;position:relative}
+.timeline-card li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+.projets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project-card{position:relative}
+.project-date{position:absolute;top:16px;right:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:999px;padding:4px 14px;font-size:.75rem;color:var(--text-muted)}
+.project-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;padding-right:90px}
+.project-card p{font-size:.9rem;color:var(--text-muted);margin-bottom:14px}
+.education-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.cert-card h3{font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.cert-card li{font-size:.9rem;color:rgba(255,255,255,.75);margin-bottom:8px;padding-left:16px;position:relative}
+.cert-card li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.info-label{font-size:.85rem;color:var(--text-muted)}
+.info-value{font-size:.9rem;color:var(--text);word-break:break-all}
+.info-value a{color:var(--text);transition:color .2s}
+.info-value a:hover{color:var(--accent)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px}
+.form-group input,.form-group textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:white;padding:12px 16px;width:100%;font-family:inherit;font-size:.9rem;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);outline:none}
+.form-group textarea{min-height:140px;resize:vertical}
+.form-banner{padding:12px 16px;border-radius:8px;margin-top:12px;font-size:.9rem;display:none}
+.form-banner.success{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#4ade80}
+.form-banner.error{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#f87171}
+footer{text-align:center;padding:32px 0;color:var(--text-muted);font-size:.85rem}
+footer .accent{color:var(--accent)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-desc{margin:0 auto 28px}.hero-buttons{justify-content:center}.hero-visual{order:-1}.services-grid,.competences-grid,.projets-grid{grid-template-columns:1fr}.education-grid,.contact-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{position:fixed;top:70px;left:0;right:0;background:rgba(10,10,18,.95);backdrop-filter:blur(12px);flex-direction:column;padding:24px;gap:16px;transform:translateY(-150%);transition:transform .3s}.nav-links.active{transform:translateY(0)}.hamburger{display:flex}.timeline-item{flex-direction:column}.timeline-date{width:100%;text-align:left;padding-right:0;padding-bottom:8px}}
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+<nav class="navbar" id="navbar">
+<div class="nav-container">
+<a href="#accueil" class="nav-brand"><div class="nav-logo">HK</div><div class="nav-name">Hadhemi <span>Khadhrawi</span></div></a>
+<div class="nav-links" id="nav-links">
+<a href="#accueil" class="nav-link active">Accueil</a>
+<a href="#services" class="nav-link">Services</a>
+<a href="#competences" class="nav-link">Competences</a>
+<a href="#experience" class="nav-link">Experience</a>
+<a href="#projets" class="nav-link">Projets</a>
+<a href="#education" class="nav-link">Education</a>
+<a href="#contact" class="nav-link">Contact</a>
+<a href="#contact" class="nav-hire">Hire Me</a>
+</div>
+<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<section id="accueil">
+<div class="container hero-grid">
+<div>
+<p class="hero-sub">Hi, I'm</p>
+<h1 class="hero-title" id="hero-title"></h1>
+<p class="hero-role" id="hero-role"></p>
+<p class="hero-desc" id="hero-desc"></p>
+<div class="hero-buttons" id="hero-buttons">
+<a href="cv_hadhemi_khadhrawi.pdf" target="_blank" class="btn btn-primary">Telecharger le CV</a>
+<a href="#projets" class="btn btn-outline">Voir mes projets</a>
+</div>
+<div class="social-row" id="social-row">
+<a href="https://linkedin.com/in/hadhemikhadhrawi0" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://github.com/khadhrawihadhemi" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+<a href="mailto:khadhrawi.hadhemi@gmail.com" class="social-icon" aria-label="Email"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-image-box"><img src="photo.jpg" alt="Hadhemi Khadhrawi"></div>
+<div class="available-badge"><span class="dot"></span> Disponible pour un emploi</div>
+<p class="hero-subtitle">Deep Learning &bull; Computer Vision &bull; IA</p>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<p class="section-label">Ce que je sais faire</p>
+<h2 class="section-title">Services</h2>
+<div class="services-grid">
+<div class="card"><div class="service-icon">&lt;/&gt;</div><h3 class="service-title">Deep Learning &amp; Vision par Ordinateur</h3><p class="service-desc">Conception de modeles U-Net, GAN, CNN, Pix2Pix, YOLOv8 pour imagerie medicale et vision industrielle. Evaluation PSNR, SSIM, F1-score, ROC-AUC.</p><div><span class="tag">U-Net</span><span class="tag">Pix2Pix</span><span class="tag">YOLOv8</span><span class="tag">CNN</span><span class="tag">GAN</span></div></div>
+<div class="card"><div class="service-icon">&Sigma;</div><h3 class="service-title">Data Science &amp; NLP</h3><p class="service-desc">Analyse de donnees, classification de texte, fine-tuning BERT, exploitation de jeux de donnees complexes pour decisions basees sur les donnees.</p><div><span class="tag">BERT</span><span class="tag">Transformers</span><span class="tag">Classification</span><span class="tag">HuggingFace</span></div></div>
+<div class="card"><div class="service-icon">&#9881;</div><h3 class="service-title">Developpement &amp; Deploiement</h3><p class="service-desc">Developpement full-stack avec Spring Boot et React.js, deploiement Docker, integration modeles IA en production, authentification Keycloak.</p><div><span class="tag">Spring Boot</span><span class="tag">React.js</span><span class="tag">Docker</span><span class="tag">Flask</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="competences">
+<div class="container">
+<p class="section-label">Tech I use</p>
+<h2 class="section-title">Competences</h2>
+<div class="competences-grid">
+<div class="card"><h3 class="comp-card-title">Langages &amp; Data</h3><div><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></div>
+<div class="card"><h3 class="comp-card-title">Frameworks &amp; Outils IA</h3><div><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">YOLOv8</span><span class="tag">Qwen-VL</span><span class="tag">HuggingFace</span></div></div>
+<div class="card"><h3 class="comp-card-title">Outils Dev &amp; Web</h3><div><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Spring Boot</span><span class="tag">React.js</span><span class="tag">Flask</span><span class="tag">Keycloak</span><span class="tag">WebSocket</span></div></div>
+</div>
+<div class="langues"><p class="langues-title">Langues</p><div><span class="tag">&#127480;&#127486; Arabe - Langue maternelle</span><span class="tag">&#127468;&#127463; Anglais - Courant</span><span class="tag">&#127467;&#127479; Francais - Courant</span></div></div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+<p class="section-label">Ou j'ai appris par la pratique</p>
+<h2 class="section-title">Experience</h2>
+<div class="timeline-item"><div class="timeline-date">Jan. 2026 - Juin 2026</div><div class="card timeline-card"><h3>Projet de Fin d'Etudes : Plateforme Intelligente de Videosurveillance Multi-Tenant</h3><p class="company">Hydatis</p><ul><li>Conception et developpement d'une plateforme web multi-tenant pour la gestion centralisee des systemes de videosurveillance.</li><li>Integration de YOLOv8 pour la detection automatique d'evenements et d'incidents a partir de flux video en temps reel.</li><li>Utilisation de Qwen-VL pour la generation automatique de descriptions textuelles des incidents detectes.</li><li>Mise en place d'un systeme de reception, gestion et notification des incidents en temps reel.</li><li>Developpement du backend avec Spring Boot, frontend avec React.js, base de donnees PostgreSQL.</li><li>Implementation de Keycloak pour l'authentification, la gestion des roles et la securisation des API.</li></ul><div><span class="tag">YOLOv8</span><span class="tag">Qwen-VL</span><span class="tag">Spring Boot</span><span class="tag">React.js</span><span class="tag">PostgreSQL</span><span class="tag">Keycloak</span><span class="tag">Docker</span><span class="tag">WebSocket</span></div></div></div>
+<div class="timeline-item"><div class="timeline-date">Juil. 2025 - Aout 2025</div><div class="card timeline-card"><h3>Stage en Deep Learning - Generation d'Images PET a partir de Scanners CT</h3><p class="company">Get Wireless (SARL)</p><ul><li>Developpement d'un pipeline de pretraitement incluant normalisation, redimensionnement et augmentation de donnees.</li><li>Conception et entrainement des architectures U-Net et Pix2Pix pour la synthese d'images PET a partir d'images CT.</li><li>Evaluation comparative des modeles a l'aide des metriques PSNR, SSIM et MAE.</li><li>Analyse des performances et identification de la solution la plus adaptee au contexte d'imagerie medicale.</li></ul><div><span class="tag">Deep Learning</span><span class="tag">Medical Imaging</span><span class="tag">U-Net</span><span class="tag">Pix2Pix</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span></div></div></div>
+<div class="timeline-item"><div class="timeline-date">Juin 2025 - Juil. 2025</div><div class="card timeline-card"><h3>Stage en Deep Learning - Detection de maladies chroniques</h3><p class="company">Biware</p><ul><li>Detection de maladies chroniques a partir d'images du fond d'oeil (ODIR-5K).</li><li>Utilisation de CNN et de Transfer Learning (ResNet, EfficientNet).</li><li>Evaluation par accuracy, F1-score et ROC-AUC.</li></ul><div><span class="tag">Fundus Images</span><span class="tag">CNN</span><span class="tag">Transfer Learning</span></div></div></div>
+<div class="timeline-item"><div class="timeline-date">Juil. 2024 - Aout 2024</div><div class="card timeline-card"><h3>Stage en Developpement Odoo</h3><p class="company">TINEST (SAS)</p><ul><li>Exploration de l'ERP Odoo et comprehension des modules metiers.</li><li>Personnalisation de modules pour repondre a des besoins specifiques.</li><li>Participation aux reunions clients et analyse des besoins.</li></ul><div><span class="tag">Odoo</span><span class="tag">ERP</span><span class="tag">Analyse de besoins</span></div></div></div>
+</div>
+</section>
+<section id="projets">
+<div class="container">
+<p class="section-label">Quelques projets cles</p>
+<h2 class="section-title">Projets</h2>
+<div class="projets-grid">
+<div class="card project-card"><span class="project-date">Jan. 2025 - Mai 2025</span><h3>Reconnaissance Acoustique</h3><p>Comparaison HMM, SVM, CNN, LSTM, BiLSTM. Conception de modeles hybrides CNN-LSTM / LSTM-HMM. Exploitation de YAMNET pour extraction de features audio. Deploiement d'une application Flask pour la classification vocale.</p><div><span class="tag">Audio Classification</span><span class="tag">Deep Learning</span><span class="tag">Flask</span><span class="tag">MFCC</span></div></div>
+<div class="card project-card"><span class="project-date">Mai 2024</span><h3>Data Augmentation pour le controle qualite industriel avec GAN</h3><p>GAN pour generer des defauts industriels rares, reequilibrage des classes via Data Augmentation, entrainement CNN avec PyTorch pour vision par ordinateur.</p><div><span class="tag">GAN</span><span class="tag">Computer Vision</span><span class="tag">Industrial Quality</span><span class="tag">PyTorch</span></div></div>
+<div class="card project-card"><span class="project-date">Nov. 2024</span><h3>Classification de texte juridique avec BERT</h3><p>Fine-tuning de modeles BERT (HuggingFace) sur un corpus juridique. Evaluation via precision, rappel et F1-score.</p><div><span class="tag">NLP</span><span class="tag">BERT</span><span class="tag">Transformers</span><span class="tag">HuggingFace</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+<p class="section-label">Parcours academique</p>
+<h2 class="section-title">Education &amp; Certifications</h2>
+<div class="education-grid">
+<div>
+<div class="timeline-item"><div class="timeline-date">2023 - Present</div><div class="card timeline-card"><h3>Ecole Nationale d'Electronique et des Telecommunications de Sfax</h3><p class="company">Cycle d'ingenieur en genie de telecommunications, specialite Data Science.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">2021 - 2023</div><div class="card timeline-card"><h3>Institut Preparatoire aux Etudes d'Ingenieurs de Monastir</h3><p class="company">Cycle preparatoire scientifique (physique-chimie).</p></div></div>
+</div>
+<div class="card cert-card"><h3>Certifications</h3><ul><li>CCNA : Introduction to Networks (Cisco)</li><li>Microsoft AI Fundamentals (AI-900) - Microsoft Learn</li><li>Hackathon : Solution intelligente pour le secteur automobile - DAAD</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label">Let's talk</p>
+<h2 class="section-title">Contact</h2>
+<div class="contact-grid">
+<div class="card"><h3 class="comp-card-title">Informations</h3><div class="info-row"><span class="info-label">Nom</span><span class="info-value">Hadhemi Khadhrawi</span></div><div class="info-row"><span class="info-label">Email</span><span class="info-value"><a href="mailto:khadhrawi.hadhemi@gmail.com">khadhrawi.hadhemi@gmail.com</a></span></div><div class="info-row"><span class="info-label">Telephone</span><span class="info-value">+216 54 261 332</span></div><div class="info-row"><span class="info-label">LinkedIn</span><span class="info-value"><a href="https://linkedin.com/in/hadhemikhadhrawi0" target="_blank" rel="noopener noreferrer">linkedin.com/in/hadhemikhadhrawi0</a></span></div><div class="info-row"><span class="info-label">GitHub</span><span class="info-value"><a href="https://github.com/khadhrawihadhemi" target="_blank" rel="noopener noreferrer">github.com/khadhrawihadhemi</a></span></div></div>
+<div class="card"><h3 class="comp-card-title">Envoyer un message</h3><form id="contact-form"><div class="form-group"><label for="from_name">Nom complet</label><input type="text" id="from_name" name="from_name" placeholder="Votre nom" required></div><div class="form-group"><label for="from_email">Email</label><input type="email" id="from_email" name="from_email" placeholder="vous@example.com" required></div><div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Expliquez votre besoin..." required></textarea></div><button type="submit" id="send-btn" class="btn btn-primary" style="width:100%;border-radius:999px;padding:14px;font-weight:600">Envoyer</button><div id="form-banner" class="form-banner"></div></form></div>
+</div>
+</div>
+</section>
+
+<footer><div class="container">Designed with <span style="color:var(--accent)">&#10084;</span> by <span class="accent">Hadhemi Khadhrawi</span> - All rights reserved.</div></footer>
+
+<script>
+const EMAILJS_PUBLIC_KEY="Kkfl2tB8omVcmkdy7";
+const EMAILJS_SERVICE_ID="service_portfolio";
+const EMAILJS_TEMPLATE_ID="template_8lt0j0e";
+emailjs.init(EMAILJS_PUBLIC_KEY);
+document.getElementById("contact-form").addEventListener("submit",function(e){e.preventDefault();const btn=document.getElementById("send-btn");btn.textContent="Envoi en cours...";btn.disabled=true;const templateParams={from_name:document.getElementById("from_name").value,from_email:document.getElementById("from_email").value,message:document.getElementById("message").value,to_email:"khadhrawi.hadhemi@gmail.com"};emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,templateParams).then(()=>{showBanner("success","Message envoye avec succes !");document.getElementById("contact-form").reset()}).catch(()=>{showBanner("error","Erreur lors de l'envoi. Reessayez.")}).finally(()=>{btn.textContent="Envoyer";btn.disabled=false})});
+function showBanner(type,msg){const banner=document.getElementById("form-banner");banner.textContent=msg;banner.className="form-banner "+type;banner.style.display="block";setTimeout(()=>{banner.style.display="none"},5000)}
+const navbar=document.getElementById("navbar");window.addEventListener("scroll",()=>{navbar.classList.toggle("scrolled",window.scrollY>40)});
+const hamburger=document.getElementById("hamburger");const navLinks=document.getElementById("nav-links");hamburger.addEventListener("click",()=>{navLinks.classList.toggle("active")});document.querySelectorAll(".nav-link").forEach(link=>{link.addEventListener("click",()=>{navLinks.classList.remove("active")})});
+const sections=document.querySelectorAll("section");const navItems=document.querySelectorAll(".nav-link");const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.getAttribute("id");navItems.forEach(link=>{link.classList.toggle("active",link.getAttribute("href")==="#"+id)})}})},{threshold:0.3});sections.forEach(section=>observer.observe(section));
+
+function typeWrite(el,text,speed,callback){el.textContent='';let i=0;function type(){if(i<=text.length){el.textContent=text.substring(0,i);i++;setTimeout(type,speed)}else{if(callback)callback()}}type()}
+function typeWriteHTML(el,htmlText,plainText,speed,callback){el.textContent='';let i=0;function type(){if(i<=plainText.length){el.textContent=plainText.substring(0,i);i++;setTimeout(type,speed)}else{el.innerHTML=htmlText;if(callback)callback()}}type()}
+const titleEl=document.getElementById('hero-title');const roleEl=document.getElementById('hero-role');const descEl=document.getElementById('hero-desc');const btnsEl=document.getElementById('hero-buttons');const socialEl=document.getElementById('social-row');
+const titleText='Hadhemi Khadhrawi';const roleHTML='Jeune Diplomee <span class="accent">Data Science &amp; IA</span>';const rolePlain='Jeune Diplomee Data Science & IA';const descText='Jeune diplomee en ingenierie des Telecommunications, avec un interet particulier pour la Data Science, le Deep Learning, la Vision par Ordinateur et l Intelligence Artificielle. Je souhaite mettre a profit mes competences analytiques et techniques pour contribuer a des projets innovants et relever de nouveaux defis professionnels.';
+setTimeout(()=>{titleEl.classList.add('typing');typeWrite(titleEl,titleText,60,()=>{titleEl.classList.remove('typing');setTimeout(()=>{typeWriteHTML(roleEl,roleHTML,rolePlain,45,()=>{setTimeout(()=>{typeWrite(descEl,descText,16,()=>{setTimeout(()=>{btnsEl.classList.add('visible');socialEl.classList.add('visible')},200)})},150)})},200)})},400);
+</script>
+</body>
+</html>
